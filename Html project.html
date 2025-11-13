@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initcmdial-scale=1" />
+  <title>Aj21 — Fashion Merchandise</title>
+
+  <!-- Bootstrap 5 CSS (CDN) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ====== Global styles (handcrafted look) ====== */
+    :root{
+      --brand:#111827;            /* deep charcoal */
+      --accent:#e63946;          /* accent red */
+      --muted:#6b7280;           /* muted text */
+      --card-bg:#ffffff;
+      --glass: rgba(255,255,255,0.6);
+    }
+
+    html,body{
+      height:100%;
+      background: linear-gradient(180deg, #fafafa 0%, #f3f4f6 100%);
+      color:var(--brand);
+      font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    /* header branding */
+    .brand-title {
+      font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif, serif;
+      font-weight:700;
+      letter-spacing:0.4px;
+      font-size:1.25rem;
+    }
+
+    /* Hero */
+    .hero {
+      background: url('https://images.unsplash.com/photo-1520975917321-3c52f6b5a7a8?q=80&w=2000&auto=format&fit=crop&ixlib=rb-4.0.3&s=6f1f7fb8b7f4fec5e9d9a8edb2cc3f3b') center/cover no-repeat;
+      min-height: 56vh;
+      border-radius: .65rem;
+      position:relative;
+      color: white;
+      overflow:hidden;
+      margin-bottom: 2rem;
+      box-shadow: 0 6px 20px rgba(15,23,42,0.06);
+    }
+    .hero::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background: linear-gradient(180deg, rgba(17,24,39,0.45) 10%, rgba(17,24,39,0.6) 100%);
+    }
+    .hero-inner {
+      position:relative;
+      z-index:2;
+      padding: 4rem 2rem;
+    }
+
+    /* Product card */
+    .product-card{
+      border: none;
+      border-radius: .6rem;
+      overflow: hidden;
+      transition: transform .22s ease, box-shadow .22s ease;
+      box-shadow: 0 6px 16px rgba(15,23,42,0.06);
+      background: var(--card-bg);
+    }
+    .product-card:hover{
+      transform: translateY(-6px);
+      box-shadow: 0 14px 30px rgba(15,23,42,0.12);
+    }
+    .product-image {
+      height: 260px;
+      object-fit:cover;
+      width:100%;
+      display :block;
+    }
+    .product-meta {
+      padding: 1rem;
+    }
+    .price {
+      font-weight:700;
+      font-size:1.05rem;
+      color:var(--brand);
+    }
+    .muted {
+      color:var(--muted);
+      font-size:.9rem;
+    }
+
+    /* small UI details */
+    .chip {
+      display:inline-block;
+      padding: .25rem .6rem;
+      border-radius: 999px;
+      font-size:.8rem;
+      background: rgba(0,0,0,0.05);
+    }
+
+    /* Quick filters (visual) */
+    .filters {
+      gap: .5rem;
+      display:flex;
+      flex-wrap:wrap;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 3rem;
+      padding: 2.5rem 0;
+      color:var(--muted);
+    }
+
+    /* Responsive tweaks */
+    @media (max-width: 768px){
+      .product-image { height: 200px; }
+      .hero-inner { padding: 2.5rem 1rem; }
+    }
+
+    /* Tiny accessibility focus style */
+    a:focus, button:focus {
+      outline: 3px solid rgba(99,102,241,0.15);
+      outline-offset: 2px;
+    }
+
+    /* product badge */
+    .badge-sale {
+      position: absolute;
+      left: 12px;
+      top: 12px;
+      background: var(--accent);
+      color: white;
+      padding: .25rem .5rem;
+      border-radius: .35rem;
+      font-weight:600;
+      font-size:.8rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+        <div class="brand-title">Aj21 Fashions</div>
+        <small class="text-muted ms-1">Curated fashion</small>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+        aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#shop">Shop</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+          <li class="nav-item ms-lg-3">
+            <a class="btn btn-outline-dark btn-sm" href="#cart"><i class="bi bi-cart"></i> Cart</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="container my-4">
+    <div class="hero d-flex align-items-center">
+      <div class="hero-inner container text-white">
+        <div class="row">
+          <div class="col-lg-7">
+            <h1 class="display-5 fw-bold">Wear the season. Feel the story.</h1>
+            <p class="lead my-3">Trending apparel and merchandise — modern cuts, premium fabrics, responsible sourcing.
+              Limited drops. Timeless pieces.</p>
+            <div class="d-flex gap-2">
+              <a href="#shop" class="btn btn-light btn-lg">Shop New Arrivals</a>
+              <a href="#about" class="btn btn-outline-light btn-lg">Our Story</a>
+            </div>
+          </div>
+
+          <div class="col-lg-5 d-none d-lg-block">
+            <!-- small promotional card on the right -->
+            <div class="card p-3 shadow-sm" style="border-radius:.8rem; background: rgba(255,255,255,0.08);">
+              <h5 class="mb-1">Free shipping on orders ₹2,499+</h5>
+              <p class="mb-1 muted">Deliveries across India. Hassle-free returns for 14 days.</p>
+              <div class="mt-3">
+                <small class="chip">Limited release: Autumn Layering</small>
+                <small class="chip ms-2">Sustainable fabrics</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <main class="container mb-5">
+
+    <!-- Filters / Controls -->
+    <div class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between mb-3">
+      <div class="d-flex align-items-center gap-3">
+        <h4 id="shop" class="mb-0">Shop</h4>
+        <span class="muted">— Essentials & new drops</span>
+      </div>
+
+      <div class="d-flex align-items-center gap-3 mt-3 mt-md-0">
+        <div class="filters" role="toolbar" aria-label="filters">
+          <button class="btn btn-sm btn-outline-secondary" onclick="filterBy('all')">All</button>
+          <button class="btn btn-sm btn-outline-secondary" onclick="filterBy('men')">Men</button>
+          <button class="btn btn-sm btn-outline-secondary" onclick="filterBy('women')">Women</button>
+          <button class="btn btn-sm btn-outline-secondary" onclick="filterBy('sale')">Sale</button>
+        </div>
+        <div>
+          <select id="sortSelect" class="form-select form-select-sm" onchange="applySort()" aria-label="Sort products">
+            <option value="featured">Featured</option>
+            <option value="price-asc">Price — low to high</option>
+            <option value="price-desc">Price — high to low</option>
+            <option value="new">Newest</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div id="productGrid" class="row g-4">
+      <!-- Product Card (repeat) -->
+      <!-- Card 1 -->
+      <div class="col-12 col-md-6 col-lg-4 product-item" data-category="women" data-price="2599" data-date="2025-10-01">
+        <div class="card product-card">
+          <div class="position-relative">
+            <span class="badge-sale">New</span>
+            <img src="https://media.weekday.com/assets/003/7b/18/7b18a4c911da49a7a8a47562e5045b433f0e4bbe_xl-1.jpg?imwidth=1600"
+                 alt="Cropped knit sweater" class="product-image">
+          </div>
+          <div class="product-meta">
+            <div class="d-flex justify-content-between align-items-start">
+              <div>
+                <h6 class="mb-1">Ribbed Knit Sweater</h6>
+                <div class="muted">Women — Sweater</div>
+              </div>
+              <div class="text-end">
+                <div class="price">₹2,599</div>
+                <div class="muted">Inclusive of taxes</div>
+              </div>
+            </div>
+       <div class="mt-3 d-flex gap-2">
+              <button class="btn btn-outline-dark btn-sm flex-grow-1" onclick="openQuickView(this)"
+                      data-title="Ribbed Knit Sweater"
+                      data-price="₹2,599"
+                      data-img="https://images.asos-media.com/products/weekday-slim-fit-lightweight-ribbed-sweater-in-beige-exclusive-to-asos/206821362-4?$n_640w$&wid=513&fit=constrain"
+                      data-desc="Soft ribbed knit, relaxed fit. Available in beige, charcoal.">
+                Quick view
+              </button>
+              <button class="btn btn-dark btn-sm">Add to cart</button>
+            </div>
+          </div>
+        </div>
+     
+      </div>
+
+      <!-- Card 2 -->
+      <div class="col-12 col-md-6 col-lg-4 product-item" data-category="men" data-price="3199" data-date="2025-08-11">
+        <div class="product-card card">
+          <div class="position-relative">
+            <img src="https://images-cdn.ubuy.co.in/65d1c5a191961937e30b535a-coofandy-men-39-s-casual-shirt-jacket.jpg"
+                 alt="Casual men's jacket" class="product-image">
+            <span class="badge rounded-pill bg-success position-absolute" style="right:12px; top:12px; font-weight:600;">Bestseller</span>
+          </div>
+          <div class="product-meta">
+            <div class="d-flex justify-content-between">
+              <div>
+                <h6 class="mb-1">Utility Overshirt</h6>
+                <div class="muted">Men — Outerwear</div>
+              </div>
+              <div class="text-end">
+                <div class="price">₹3,199</div>
+              </div>
+            </div>
+
+            <div class="mt-3 d-flex gap-2">
+              <button class="btn btn-outline-dark btn-sm flex-grow-1" onclick="openQuickView(this)"
+                      data-title="Utility Overshirt"
+                      data-price="₹3,199"
+                      data-img="https://images-cdn.ubuy.co.in/65d1c5a191961937e30b535a-coofandy-men-39-s-casual-shirt-jacket.jpg"
+                      data-desc="Lightweight cotton overshirt with chest pockets — a versatile layering piece.">
+                Quick view
+              </button>
+              <button class="btn btn-dark btn-sm">Add to cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 - Sale -->
+      <div class="col-12 col-md-6 col-lg-4 product-item" data-category="women" data-price="1499" data-date="2025-06-10">
+        <div class="card product-card">
+          <div class="position-relative">
+            <span class="badge-sale">-30%</span>
+            <img src="https://m.media-amazon.com/images/I/81aIMT0z-fL._AC_UY1000_.jpg"
+                 alt="Classic tote bag" class="product-image">
+          </div>
+          <div class="product-meta">
+            <div class="d-flex justify-content-between">
+              <div>
+                <h6 class="mb-1">Everyday Tote</h6>
+                <div class="muted">Women — Accessories</div>
+              </div>
+              <div class="text-end">
+                <div class="price">₹1,499</div>
+                <div class="muted"><del>₹2,149</del></div>
+              </div>
+            </div>
+            <div class="mt-3 d-flex gap-2">
+              <button class="btn btn-outline-dark btn-sm flex-grow-1" onclick="openQuickView(this)"
+                      data-title="Everyday Tote"
+                      data-price="₹1,499"
+                      data-img="https://m.media-amazon.com/images/I/81aIMT0z-fL._AC_UY1000_.jpg"
+                      data-desc="Canvas tote with reinforced handles. Perfect for work & weekends.">
+                Quick view
+              </button>
+              <button class="btn btn-dark btn-sm">Add to cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="col-12 col-md-6 col-lg-4 product-item" data-category="men" data-price="1899" data-date="2025-09-05">
+        <div class="card product-card">
+          <div class="position-relative">
+            <img src="https://img4.dhresource.com/webp/m/0x0/f3/albu/jc/z/01/2746d64d-c59c-49a2-b953-76690c8c7f8a.jpg"
+                 alt="Classic denim" class="product-image">
+          </div>
+          <div class="product-meta">
+            <div class="d-flex justify-content-between">
+              <div>
+                <h6 class="mb-1">Straight Jeans</h6>
+                <div class="muted">Men — Bottoms</div>
+              </div>
+              <div class="text-end">
+                <div class="price">₹1,899</div>
+              </div>
+            </div>
+            <div class="mt-3 d-flex gap-2">
+              <button class="btn btn-outline-dark btn-sm flex-grow-1" onclick="openQuickView(this)"
+                      data-title="Straight Jeans"
+                      data-price="₹1,899"
+                      data-img="https://img4.dhresource.com/webp/m/0x0/f3/albu/jc/z/01/2746d64d-c59c-49a2-b953-76690c8c7f8a.jpg"
+                      data-desc="Durable denim with subtle stretch for comfort. Timeless fit.">
+                Quick view
+              </button>
+              <button class="btn btn-dark btn-sm">Add to cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="col-12 col-md-6 col-lg-4 product-item" data-category="women" data-price="999" data-date="2025-05-30">
+        <div class="card product-card">
+          <div class="position-relative">
+            <img src="https://assets.myntassets.com/w_412,q_30,dpr_3,fl_progressive,f_webp/assets/images/2025/MARCH/3/odsOsrXk_f103d37b5ff340e48671e8662877af8c.jpghttps://assets.myntassets.com/w_412,q_30,dpr_3,fl_progressive,f_webp/assets/images/2025/MARCH/3/odsOsrXk_f103d37b5ff340e48671e8662877af8c.jpg"
+                 alt="Minimal tee" class="product-image">
+          </div>
+          <div class="product-meta">
+            <div class="d-flex justify-content-between">
+              <div>
+                <h6 class="mb-1">Organic Cotton Tee </h6>
+                <div class="muted">Women — Tops</div>
+              </div>
+              <div class="text-end">
+                <div class="price">₹999</div>
+              </div>
+            </div>
+            <div class="mt-3 d-flex gap-2">
+              <button class="btn btn-outline-dark btn-sm flex-grow-1" onclick="openQuickView(this)"
+                      data-title="Organic Cotton Tee"
+                      data-price="₹999"
+                      data-img="https://assets.ajio.com/medias/sys_master/root/20240929/GzOT/66f8f17a260f9c41e83e9966/-473Wx593H-700506438-blue-MODEL2.jpg"
+                      data-desc="Women Typography Printed Organic Cotton  T-shirt.">
+                Quick view
+              </button>
+              <button class="btn btn-dark btn-sm">Add to cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="col-12 col-md-6 col-lg-4 product-item" data-category="men" data-price="1299" data-date="2025-07-16">
+        <div class="card product-card">
+          <div class="position-relative">
+            <img src="https://m.media-amazon.com/images/I/51jMoNAHMrL._AC_UY350_.jpg"
+                 alt="Beanie hat" class="product-image">
+          </div>
+          <div class="product-meta">
+            <div class="d-flex justify-content-between">
+              <div>
+                <h6 class="mb-1">Knitted Beanie</h6>
+                <div class="muted">Men — Accessories</div>
+              </div>
+              <div class="text-end">
+                <div class="price">₹1,299</div>
+              </div>
+            </div>
+            <div class="mt-3 d-flex gap-2">
+              <button class="btn btn-outline-dark btn-sm flex-grow-1" onclick="openQuickView(this)"
+                      data-title="Knitted Beanie"
+                      data-price="₹1,299"
+                      data-img="https://m.media-amazon.com/images/I/51jMoNAHMrL._AC_UY350_.jpg"
+                      data-desc="Warm acrylic knit. One size. Classic turnout.">
+                Quick view
+              </button>
+              <button class="btn btn-dark btn-sm">Add to cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- add more cards as needed... -->
+    </div>
+  </main>
+
+  <!-- QUICK VIEW MODAL -->
+  <div class="modal fade" id="quickViewModal" tabindex="-1" aria-labelledby="quickViewLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-body p-0">
+          <div class="row g-0">
+            <div class="col-md-6">
+              <img id="qv-img" src="" alt="product image" class="img-fluid h-100" style="object-fit:cover;">
+            </div>
+            <div class="col-md-6 p-4">
+              <h4 id="qv-title">Product title</h4>
+              <div class="muted mb-2" id="qv-category">Category</div>
+              <div class="mb-3">
+                <div class="h4" id="qv-price">₹0</div>
+                <div class="muted">Inclusive of taxes</div>
+              </div>
+              <p id="qv-desc" class="mb-3">Short description</p>
+
+              <div class="mb-3">
+                <label class="form-label small mb-1">Size</label>
+                <div class="d-flex gap-2">
+                  <button class="btn btn-outline-secondary btn-sm">S</button>
+                  <button class="btn btn-outline-secondary btn-sm">M</button>
+                  <button class="btn btn-outline-secondary btn-sm">L</button>
+                  <button class="btn btn-outline-secondary btn-sm">XL</button>
+                </div>
+              </div>
+
+              <div class="d-flex gap-2">
+                <button class="btn btn-dark">Add to cart</button>
+                <button class="btn btn-outline-dark" data-bs-dismiss="modal">Close</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT / CONTACT (simple sections) -->
+  <section class="container mb-5" id="about">
+    <div class="row align-items-center">
+      <div class="col-md-6">
+        <h3>Our story</h3>
+        <p class="muted">Aj21 Fashions started with a small idea: thoughtful design and quality fabrics for everyday life.
+          We partner with craftspeople and responsibly source materials, while keeping styles minimal and long-lasting.</p>
+        <ul class="muted">
+          <li>Small batch production</li>
+          <li>Eco-aware packaging</li>
+          <li>14-day returns</li>
+        </ul>
+      </div>
+      <div class="col-md-6">
+        <img src="https://fashinza.com/textile/wp-content/uploads/2021/11/shutterstock_779964187-1.jpg" alt="studio" class="img-fluid rounded shadow-sm">
+      </div>
+    </div>
+  </section>
+
+  <section class="container mb-5" id="contact">
+    <div class="row">
+      <div class="col-lg-6">
+        <h4>Get in touch</h4>
+        <p class="muted">Questions about product, shipping or returns? Send us a message and we'll reply within 48 hours.</p>
+
+        <form onsubmit="event.preventDefault(); alert('Message sent (demo).');">
+          <div class="mb-3">
+            <label class="form-label">Name</label>
+            <input class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-control" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Message</label>
+            <textarea class="form-control" rows="4" required></textarea>
+          </div>
+          <button class="btn btn-dark">Send message</button>
+        </form>
+      </div>
+      <div class="col-lg-6 d-flex align-items-center">
+        <div>
+          <h5 class="mb-1">Store & support</h5>
+          <p class="muted mb-0">Email: aj21@fashion.store • Phone: +91 9988776000</p>
+          <p class="muted">Address: 21 Fashion Lane, Hyderabad, India</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-white">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4">
+          <div class="brand-title">Aj21 Fashions</div>
+          <p class="muted">Curated pieces for everyday life.</p>
+        </div>
+        <div class="col-md-2">
+          <h6>Shop</h6>
+          <ul class="list-unstyled muted">
+            <li><a href="#shop" class="text-decoration-none text-muted">New arrivals</a></li>
+            <li><a href="#" class="text-decoration-none text-muted">Bestsellers</a></li>
+            <li><a href="#" class="text-decoration-none text-muted">Accessories</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3">
+          <h6>Support</h6>
+          <ul class="list-unstyled muted">
+            <li><a href="#" class="text-decoration-none text-muted">Shipping</a></li>
+            <li><a href="#" class="text-decoration-none text-muted">Returns</a></li>
+            <li><a href="#" class="text-decoration-none text-muted">FAQ</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3 text-md-end">
+          <small class="muted">© <span id="year"></span> Aj21 Faashions. All rights reserved.</small>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS + icons -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Bootstrap Icons (optional) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.5/font/bootstrap-icons.css">
+
+  <script>
+    // small helpers for this demo page
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Quick view: populate modal with attributes from clicked button
+    function openQuickView(btn) {
+      const title = btn.getAttribute('data-title') || 'Product';
+      const price = btn.getAttribute('data-price') || '₹0';
+      const img = btn.getAttribute('data-img') || '';
+      const desc = btn.getAttribute('data-desc') || '';
+
+      document.getElementById('qv-title').textContent = title;
+      document.getElementById('qv-price').textContent = price;
+      document.getElementById('qv-img').src = img;
+      document.getElementById('qv-desc').textContent = desc;
+
+      const qvModal = new bootstrap.Modal(document.getElementById('quickViewModal'));
+      qvModal.show();
+    }
+
+    // Basic filtering (client-side only)
+    function filterBy(category) {
+      const items = document.querySelectorAll('.product-item');
+      items.forEach(item => {
+        if (category === 'all') {
+          item.style.display = '';
+        } else if (category === 'sale') {
+          // simple 'sale' check: look for badge-sale inside
+          const hasSale = item.querySelector('.badge-sale') !== null;
+          item.style.display = hasSale ? '' : 'none';
+        } else {
+          const cat = item.getAttribute('data-category');
+          item.style.display = (cat === category) ? '' : 'none';
+        }
+      });
+    }
+
+    // Lightweight sorting (reorders DOM)
+    function applySort(){
+      const type = document.getElementById('sortSelect').value;
+      const container = document.getElementById('productGrid');
+      const items = Array.from(container.querySelectorAll('.product-item'));
+
+      items.sort((a,b) => {
+        if (type === 'price-asc') {
+          return Number(a.getAttribute('data-price')) - Number(b.getAttribute('data-price'));
+        } else if (type === 'price-desc') {
+          return Number(b.getAttribute('data-price')) - Number(a.getAttribute('data-price'));
+        } else if (type === 'new') {
+          return new Date(b.getAttribute('data-date')) - new Date(a.getAttribute('data-date'));
+        }
+        // default 'featured': leave original order (or shuffle stable)
+        return 0;
+      });
+
+      // append in sorted order
+      items.forEach(it => container.appendChild(it));
+    }
+
+    // Accessibility: allow keyboard open quickview when focused on quick-view buttons
+    document.addEventListener('keydown', (e) => {
+      // Example small helper: Enter key on focused quick-view button triggers click
+      if (e.key === 'Enter' && document.activeElement && document.activeElement.matches('.product-meta button')) {
+        document.activeElement.click();
+      }
+    });
+  </script>
+</body>
+</html>
